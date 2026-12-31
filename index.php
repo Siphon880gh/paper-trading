@@ -147,11 +147,11 @@ pt_db();
               <input id="ord-notional" name="notional" type="number" step="10" min="1" value="2500">
             </div>
             <div class="field">
-              <label for="ord-sl">Stop-Loss ($ opt.)</label>
+              <label for="ord-sl" title="Closes the position when the account refreshes or pending orders are checked, if the price is at or below this level">Stop-Loss ($ opt.)</label>
               <input id="ord-sl" name="stop_loss" type="number" step="0.01" min="0.01" placeholder="Optional">
             </div>
             <div class="field">
-              <label for="ord-tp">Take-Profit ($ opt.)</label>
+              <label for="ord-tp" title="Closes the position when the account refreshes or pending orders are checked, if the price is at or above this level">Take-Profit ($ opt.)</label>
               <input id="ord-tp" name="take_profit" type="number" step="0.01" min="0.01" placeholder="Optional">
             </div>
             <div class="field">

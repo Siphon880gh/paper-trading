@@ -212,6 +212,12 @@
       const data = await api('api/account.php' + (refresh ? '?refresh=1' : ''));
       state.account = data.account;
       const a = data.account;
+      if (data.triggered_exits && data.triggered_exits.length) {
+        showFeedback('order-feedback', data.triggered_exits.map((x) =>
+          x.reason.toUpperCase() + ': CLOSED ' + x.symbol + ' (' + x.qty + ' sh @ ' + fmtMoney(x.fill_price) + ') · Realized P&L: ' + fmtSignedMoney(x.realized_pnl)
+        ).join(' | '), true);
+        loadTheses();
+      }
       if (a.any_sample_data) setSampleBanner(true);
 
       $('kpi-equity').textContent = fmtMoney(a.equity);

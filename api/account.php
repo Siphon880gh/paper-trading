@@ -2,6 +2,7 @@
 require_once dirname(__DIR__) . '/lib/config.php';
 require_once dirname(__DIR__) . '/lib/db.php';
 require_once dirname(__DIR__) . '/lib/market_data.php';
+require_once dirname(__DIR__) . '/lib/protective_exits.php';
 
 $pdo = pt_db();
 
@@ -54,9 +55,15 @@ $positions = array();
 $totalMarketValue = 0.0;
 $totalCostBasis = 0.0;
 $anySample = false;
+$triggeredExits = array();
 
 foreach ($posRows as $p) {
     $q = pt_fetch_quote($p['symbol'], $refresh);
+    $exit = pt_process_protective_exit($pdo, $p, $q);
+    if ($exit !== null) {
+        $triggeredExits[] = $exit;
+        continue;
+    }
     $livePrice = $q['ok'] ? (float)$q['price'] : (float)$p['avg_cost'];
     if (isset($q['is_sample']) && $q['is_sample']) {
         $anySample = true;
@@ -92,6 +99,9 @@ foreach ($posRows as $p) {
     );
 }
 
+if ($triggeredExits) {
+    $acct = $pdo->query("SELECT * FROM accounts WHERE id = 1")->fetch();
+}
 $cash = (float)$acct['cash'];
 $startingCash = (float)$acct['starting_cash'];
 $equity = $cash + $totalMarketValue;
@@ -145,4 +155,5 @@ pt_json_response(array(
     'pending_orders' => $pendingOrders,
     'orders' => $recentOrders,
     'equity_snapshots' => $snapshots,
+    'triggered_exits' => $triggeredExits,
 ));

@@ -2,6 +2,7 @@
 require_once dirname(__DIR__) . '/lib/config.php';
 require_once dirname(__DIR__) . '/lib/db.php';
 require_once dirname(__DIR__) . '/lib/market_data.php';
+require_once dirname(__DIR__) . '/lib/protective_exits.php';
 
 if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
     pt_json_response(array('ok' => false, 'error' => 'POST required'), 405);
@@ -136,6 +137,15 @@ if ($action === 'check_limits') {
         } else {
             $pdo->rollBack();
             $errors[] = 'Order #' . $o['id'] . ': ' . $res['error'];
+        }
+    }
+
+    $protective = $pdo->query("SELECT * FROM positions WHERE qty > 0 AND (stop_loss IS NOT NULL OR take_profit IS NOT NULL)")->fetchAll();
+    foreach ($protective as $protectedPosition) {
+        $q = pt_fetch_quote($protectedPosition['symbol'], true);
+        $exit = pt_process_protective_exit($pdo, $protectedPosition, $q);
+        if ($exit !== null) {
+            $filledIds[] = $exit['order_id'];
         }
     }
 

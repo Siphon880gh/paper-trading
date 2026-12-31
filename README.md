@@ -19,6 +19,35 @@ Paper Trading & Backtesting is a free, local web app for practicing trades with 
 - **Thesis & Graduation Journal.** Record entry and invalidation rules, link trades to a thesis, move theses from Paper to Small Live to Scaled Live or Retired, and copy a prompt for reviewing a thesis with an AI assistant.
 - **Data & API Status.** See which market data providers are configured and clear the local data cache.
 
+## Screenshots
+
+The screenshots below show the app populated with demonstration trading data.
+
+**Paper Trading Desk.** Account equity, the order ticket, equity history, and open positions with P&L, stop-loss, and take-profit levels.
+
+![Paper Trading Desk with account equity, order ticket, equity curve, and open positions](docs/screenshots/paper-trading-desk.png)
+
+**Pending orders and trade history.** Limit orders waiting for a price, alongside filled and cancelled market and limit orders.
+
+![Pending limit orders and paper trading order history](docs/screenshots/paper-order-history.png)
+
+**Backtesting Lab.** Strategy Score, expected value, profit factor, equity versus buy-and-hold, drawdown, and 500-path Monte Carlo results.
+
+![Backtesting Lab showing strategy metrics, equity, drawdown, and Monte Carlo charts](docs/screenshots/backtesting-lab.png)
+
+**Backtest details and saved runs.** Year-by-year performance, individual trades, and a comparison of saved strategies.
+
+![Year-by-year backtest results, trade log, and saved backtest comparison](docs/screenshots/backtesting-saved-runs.png)
+
+**Thesis & Graduation Journal.** Trading theses with entry and invalidation rules, tracked across Paper, Small Live, and Scaled Live stages.
+
+![Thesis and Graduation Journal with theses at different stages](docs/screenshots/thesis-journal.png)
+
+**Data & API Status.** Configured market data providers, the source of each configuration, and the local runtime and cache status.
+
+![Data and API Status showing market data providers](docs/screenshots/data-api-status.png)
+
+
 ## Setup with MAMP
 
 Requirements: MAMP (or another web server) with PHP 7.4, the PDO SQLite extension, and cURL. No Composer packages or build step are needed. Charts use Chart.js 4 from a CDN.

@@ -74,6 +74,7 @@ foreach ($posRows as $p) {
     $positions[] = array(
         'symbol' => $p['symbol'],
         'qty' => round($qty, 4),
+        'exact_qty' => $qty,
         'avg_cost' => round($avgCost, 2),
         'price' => round($livePrice, 2),
         'day_change_pct' => isset($q['change_pct']) ? (float)$q['change_pct'] : 0.0,

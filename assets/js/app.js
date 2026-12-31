@@ -262,7 +262,7 @@
         '<td class="num ' + clsSign(p.unrealized_pnl) + '">' + fmtSignedMoney(p.unrealized_pnl) + ' (' + fmtPct(p.unrealized_pnl_pct) + ')</td>' +
         '<td class="muted-mono">' + sltp + '</td>' +
         '<td><span class="stage-badge stage-' + esc(p.stage) + '">' + esc(p.stage.replace('_', ' ')) + '</span> ' + esc(p.thesis_title) + '</td>' +
-        '<td><button class="btn btn-danger-ghost btn-xs btn-sell-all" data-sym="' + esc(p.symbol) + '" data-qty="' + p.qty + '">Sell All</button></td>' +
+        '<td><button class="btn btn-danger-ghost btn-xs btn-sell-all" data-sym="' + esc(p.symbol) + '" data-qty="' + (p.exact_qty !== undefined ? p.exact_qty : p.qty) + '" data-thesis="' + (p.thesis_id || '') + '" data-stage="' + esc(p.stage) + '">Sell All</button></td>' +
       '</tr>';
     }).join('');
   }
@@ -275,7 +275,7 @@
     try {
       const res = await api('api/order.php', {
         method: 'POST',
-        body: JSON.stringify({ symbol: sym, side: 'sell', order_type: 'market', qty }),
+        body: JSON.stringify({ symbol: sym, side: 'sell', order_type: 'market', qty, thesis_id: btn.dataset.thesis ? Number(btn.dataset.thesis) : null, stage: btn.dataset.stage || 'paper' }),
       });
       showFeedback('order-feedback', 'CLOSED ' + sym + ' (' + qty + ' sh @ ' + fmtMoney(res.fill_price) + ') · Realized P&L: ' + fmtSignedMoney(res.realized_pnl), true);
       await loadAccount(false);

@@ -10,7 +10,7 @@ require_once __DIR__ . '/db.php';
 
 function pt_http_get($url, $headers = array(), $timeout = 12) {
     $defaultHeaders = array(
-        'User-Agent: Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.0.0 Safari/537.36',
+        'User-Agent: Mozilla/5.0',
         'Accept: application/json,text/plain,*/*',
     );
     $allHeaders = array_merge($defaultHeaders, $headers);
@@ -251,9 +251,12 @@ function pt_fetch_quote($symbol, $bypassCache = false) {
         $errors[] = 'Twelve Data failed';
     }
 
-    // 4. Yahoo Finance v8 (keyless server-side fallback)
+    // 4. Yahoo Finance v8 (keyless server-side fallback, query1 -> query2)
     $yUrl = 'https://query1.finance.yahoo.com/v8/finance/chart/' . rawurlencode($symbol) . '?range=5d&interval=1d';
     $yRes = pt_http_get($yUrl);
+    if (!$yRes['ok']) {
+        $yRes = pt_http_get('https://query2.finance.yahoo.com/v8/finance/chart/' . rawurlencode($symbol) . '?range=5d&interval=1d');
+    }
     if ($yRes['ok']) {
         $j = json_decode($yRes['body'], true);
         if (isset($j['chart']['result'][0]['meta'])) {
@@ -417,6 +420,9 @@ function pt_fetch_history($symbol, $range = '5y', $startDate = '', $endDate = ''
     }
 
     $yRes = pt_http_get($yUrl);
+    if (!$yRes['ok']) {
+        $yRes = pt_http_get(str_replace('query1.finance.yahoo.com', 'query2.finance.yahoo.com', $yUrl));
+    }
     if ($yRes['ok']) {
         $j = json_decode($yRes['body'], true);
         if (isset($j['chart']['result'][0]['timestamp']) && isset($j['chart']['result'][0]['indicators']['quote'][0])) {

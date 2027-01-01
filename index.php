@@ -649,7 +649,7 @@ pt_db();
           When no paid/keyed market data provider is configured, it uses server-side <strong>Yahoo Finance v8</strong> (keyless) for quotes and 10+ year daily history, with deterministic labeled <code>SAMPLE DATA</code> as a final offline fallback.
         </p>
         <div class="table-wrap">
-          <table class="data-table">
+          <table class="data-table providers-table" role="table">
             <thead>
               <tr>
                 <th>Provider</th>

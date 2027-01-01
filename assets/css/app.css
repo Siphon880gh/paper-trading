@@ -410,3 +410,80 @@ input:focus, select:focus, textarea:focus {
   flex-wrap: wrap;
   gap: 10px;
 }
+
+/* Data & API Status: keep provider details readable at every width */
+#tab-setup .data-table.providers-table {
+  width: 100%;
+  table-layout: fixed;
+}
+#tab-setup .providers-table th,
+#tab-setup .providers-table td {
+  white-space: normal;
+  overflow-wrap: anywhere;
+  vertical-align: top;
+  line-height: 1.5;
+}
+#tab-setup .providers-table td:last-child { line-height: 1.6; }
+#tab-setup .providers-table th:nth-child(1) { width: 15%; }
+#tab-setup .providers-table th:nth-child(2) { width: 12%; }
+#tab-setup .providers-table th:nth-child(3) { width: 15%; }
+#tab-setup .providers-table th:nth-child(4) { width: 22%; }
+#tab-setup .providers-table th:nth-child(5) { width: 11%; }
+#tab-setup .providers-table th:nth-child(6) { width: 25%; }
+#tab-setup .providers-table .pill { white-space: normal; }
+#tab-setup .providers-table code,
+#tab-setup .intro-sm code { overflow-wrap: anywhere; }
+
+@media (max-width: 760px) {
+  #tab-setup .providers-table,
+  #tab-setup .providers-table tbody {
+    display: block;
+    width: 100%;
+  }
+  #tab-setup .providers-table thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    clip-path: inset(50%);
+    white-space: nowrap;
+    border: 0;
+  }
+  #tab-setup .providers-table tbody tr {
+    display: block;
+    padding: 8px 0;
+    border-bottom: 1px solid var(--line);
+  }
+  #tab-setup .providers-table tbody tr:last-child { border-bottom: 0; }
+  #tab-setup .providers-table tbody td {
+    display: grid;
+    grid-template-columns: 100px minmax(0, 1fr);
+    gap: 10px;
+    align-items: start;
+    padding: 4px 2px;
+    border-bottom: 0;
+  }
+  #tab-setup .providers-table tbody td::before {
+    font: 500 10px/1.8 var(--mono);
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+  }
+  #tab-setup .providers-table tbody td:nth-child(1) {
+    display: block;
+    color: var(--ink);
+    padding-bottom: 6px;
+  }
+  #tab-setup .providers-table tbody td:nth-child(1)::before,
+  #tab-setup .providers-table tbody td.empty::before { content: none; }
+  #tab-setup .providers-table tbody td.empty { display: block; }
+  #tab-setup .providers-table tbody td:nth-child(2)::before { content: "Status"; }
+  #tab-setup .providers-table tbody td:nth-child(3)::before { content: "Loaded From"; }
+  #tab-setup .providers-table tbody td:nth-child(4)::before { content: "Env Variable"; }
+  #tab-setup .providers-table tbody td:nth-child(5)::before { content: "Supports"; }
+  #tab-setup .providers-table tbody td:nth-child(6)::before { content: "Notes"; }
+  #tab-setup .providers-table .pill { justify-self: start; max-width: 100%; }
+}
